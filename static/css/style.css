@@ -1,0 +1,211 @@
+/* style.css */
+body {
+    background: url('../images/fondo.jpg') no-repeat center center fixed !important;
+    background-size: cover !important;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.content-overlay {
+    background: transparent !important;
+    min-height: 100vh;
+    padding: 2rem 0;
+}
+
+.navbar {
+    background-color: rgba(0, 0, 0, 0.6) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.navbar-brand, .nav-link {
+    color: #ffffff !important;
+    font-weight: 600;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+.nav-link:hover {
+    color: #ffd700 !important;
+}
+
+h1, h2, h3, h4, h5, h6, p, label, .form-label, .text-muted, small {
+    color: #ffffff !important;
+    text-shadow: 
+        -1px -1px 0 #000,
+        1px -1px 0 #000,
+        -1px 1px 0 #000,
+        1px 1px 0 #000;
+    font-weight: 500;
+}
+
+.card {
+    background-color: rgba(255, 255, 255, 0.95) !important;
+    border: 1px solid #ccc;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    color: #2c3e50 !important;
+}
+.card * {
+    color: #2c3e50 !important;
+    text-shadow: none !important;
+}
+
+.table {
+    background-color: rgba(255, 255, 255, 0.95);
+    color: #2c3e50 !important;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.table th, .table td {
+    border-color: #dee2e6 !important;
+    color: #2c3e50 !important;
+}
+.table thead {
+    background-color: #f8f9fa;
+}
+
+.form-control, .form-select {
+    background-color: #ffffff !important;
+    border: 1px solid #ccc;
+    color: #2c3e50 !important;
+}
+.form-control::placeholder {
+    color: #6c757d !important;
+}
+.form-control:focus, .form-select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    background-color: #fff !important;
+    color: #2c3e50 !important;
+}
+
+.btn-primary, .btn-success {
+    background: linear-gradient(45deg, #007bff, #0056b3);
+    border: none;
+    color: white;
+    font-weight: bold;
+}
+.btn-outline-primary {
+    color: #007bff;
+    border-color: #007bff;
+}
+.btn-outline-primary:hover {
+    background-color: #007bff;
+    color: white;
+}
+
+.alert {
+    background-color: rgba(255, 255, 255, 0.95);
+    color: #2c3e50 !important;
+    border: 1px solid #ddd;
+}
+
+.badge {
+    color: #2c3e50 !important;
+    font-weight: bold;
+}
+
+* {
+    transition: all 0.3s ease;
+}
+
+/* ESTADÍSTICAS USUARIOS */
+.card.border-primary, .card.border-success, 
+.card.border-warning, .card.border-danger {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+.card.border-primary:hover { transform: translateY(-3px); }
+.card.border-success:hover { transform: translateY(-3px); }
+.card.border-warning:hover { transform: translateY(-3px); }
+.card.border-danger:hover { transform: translateY(-3px); }
+
+.table th {
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ===================================================================
+   CORRECCIÓN FINAL: SIN BORDES INNECESARIOS + LEGIBILIDAD TOTAL
+   =================================================================== */
+
+/* 1. QUITAR text-shadow EN TODOS LOS ELEMENTOS DENTRO DE FONDOS BLANCOS */
+.card *,
+.table *,
+.form-control,
+.form-select,
+.alert *,
+.btn,
+.badge,
+.table th,
+.table td,
+.card .card-body,
+.card .card-title,
+.card .card-text {
+    text-shadow: none !important;
+    color: #2c3e50 !important;
+}
+
+/* 2. QUITAR text-shadow DEL NAVBAR (ya tiene su propio estilo) */
+.navbar .navbar-brand,
+.navbar .nav-link {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8) !important;
+}
+
+/* 3. TEXTOS FUERA DE TARJETAS (sobre fondo de imagen) → BLANCO + BORDE NEGRO */
+body > .container > h1,
+body > .container > h2,
+body > .container > h3,
+body > .container > h4,
+body > .container > h5,
+body > .container > h6,
+body > .container > p,
+body > .container > label,
+body > .container > .form-label,
+body > .container > .text-muted,
+body > .container > small,
+.content-overlay > .container > .d-flex > h1,
+.content-overlay > .container > .d-flex > .btn,
+.content-overlay > .container > p,
+.content-overlay > .container > small {
+    color: #ffffff !important;
+    text-shadow: 
+        -1px -1px 0 #000,
+        1px -1px 0 #000,
+        -1px 1px 0 #000,
+        1px 1px 0 #000 !important;
+    font-weight: 500;
+}
+
+/* 4. ESTADÍSTICAS: COLORES VIVOS + SIN BORDE BLANCO */
+.card.border-primary { border-left: 5px solid #0d6efd !important; }
+.card.border-success { border-left: 5px solid #198754 !important; }
+.card.border-warning { border-left: 5px solid #ffc107 !important; }
+.card.border-danger { border-left: 5px solid #dc3545 !important; }
+
+.card.border-primary .card-title,
+.card.border-success .card-title,
+.card.border-warning .card-title,
+.card.border-danger .card-title {
+    color: inherit !important;
+    text-shadow: none !important;
+}
+
+/* 5. MEJORAR BADGES EN TABLAS */
+.table .badge {
+    font-size: 0.85rem;
+    padding: 0.4em 0.6em;
+}
+
+/* 6. EFECTO HOVER EN TARJETAS DE ESTADÍSTICAS */
+.card.border-primary:hover,
+.card.border-success:hover,
+.card.border-warning:hover,
+.card.border-danger:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15) !important;
+}

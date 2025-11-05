@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}Escanear ISBN{% endblock %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-primary">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3>ESCANEAR O PEGAR ISBN</h3>
+                </div>
+                <div class="card-body text-center">
+
+                    <!-- ALERTAS -->
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                      {% if messages %}
+                        {% for category, message in messages %}
+                          <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                          </div>
+                        {% endfor %}
+                      {% endif %}
+                    {% endwith %}
+
+                    <!-- CÁMARA -->
+                    <div class="mb-4">
+                        <h5>Escanea con cámara</h5>
+                        <video id="video" width="100%" height="240" class="border rounded mb-2" autoplay playsinline></video>
+                        <canvas id="canvas" class="d-none"></canvas>
+                        <p id="scanStatus" class="text-muted fw-bold">Haz clic para iniciar</p>
+                        <button id="scanBtn" class="btn btn-success btn-lg px-5">INICIAR CÁMARA</button>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <!-- PEGAR ISBN -->
+                    <div class="mb-4">
+                        <h5>O pega el ISBN</h5>
+                        <form method="post" action="{{ url_for('process_isbn') }}" id="manualForm">
+                            <div class="input-group input-group-lg mb-3" style="max-width: 500px; margin: 0 auto;">
+                                <input 
+                                    type="text" 
+                                    name="isbn" 
+                                    class="form-control" 
+                                    placeholder="Ej: 9780743273565" 
+                                    id="isbnInput"
+                                    required
+                                >
+                                <button class="btn btn-primary" type="submit">BUSCAR</button>
+                            </div>
+                        </form>
+                        <small class="text-muted">
+                            Prueba: <code>9780743273565</code> → The Great Gatsby
+                        </small>
+                    </div>
+
+                    <div class="mt-4">
+                        <a href="{{ url_for('admin_books') }}" class="btn btn-secondary btn-lg">Volver</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ZXing + CÁMARA -->
+<script src="https://unpkg.com/@zxing/library@0.19.1/dist/index.min.js"></script>
+<script>
+    const video = document.getElementById('video');
+    const scanBtn = document.getElementById('scanBtn');
+    const scanStatus = document.getElementById('scanStatus');
+    const isbnInput = document.getElementById('isbnInput');
+    const manualForm = document.getElementById('manualForm');
+
+    let codeReader = null;
+    let scanning = false;
+
+    scanBtn.addEventListener('click', () => {
+        if (scanning) {
+            stopScan();
+        } else {
+            startScan();
+        }
+    });
+
+    function startScan() {
+        scanStatus.textContent = 'Solicitando acceso a cámara...';
+        scanBtn.textContent = 'DETENER';
+        scanBtn.classList.replace('btn-success', 'btn-danger');
+
+        codeReader = new ZXing.BrowserMultiFormatReader();
+        codeReader.decodeFromVideoDevice(null, 'video', (result, err) => {
+            if (result) {
+                const raw = result.text;
+                const isbn = raw.replace(/[^0-9X]/gi, '').toUpperCase();
+                if (isbn.length >= 10 && isbn.length <= 13) {
+                    scanStatus.textContent = `Detectado: ${isbn}`;
+                    isbnInput.value = isbn;
+                    stopScan();
+                    setTimeout(() => manualForm.submit(), 1000);
+                }
+            }
+            if (err && !(err instanceof ZXing.NotFoundException)) {
+                scanStatus.textContent = 'Error: ' + err.message;
+                console.error(err);
+            }
+        }).catch(err => {
+            scanStatus.textContent = 'Error: No se pudo acceder a la cámara';
+            scanBtn.textContent = 'REINTENTAR';
+            scanBtn.classList.replace('btn-danger', 'btn-success');
+            console.error('Cámara denegada o error:', err);
+        });
+        scanning = true;
+    }
+
+    function stopScan() {
+        if (codeReader) {
+            codeReader.reset();
+            codeReader = null;
+        }
+        if (video.srcObject) {
+            video.srcObject.getTracks().forEach(track => track.stop());
+        }
+        scanBtn.textContent = 'INICIAR CÁMARA';
+        scanBtn.classList.replace('btn-danger', 'btn-success');
+        scanStatus.textContent = 'Haz clic para iniciar';
+        scanning = false;
+    }
+
+    // ENTER EN INPUT
+    isbnInput.addEventListener('keypress', e => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            manualForm.submit();
+        }
+    });
+</script>
+{% endblock %}
