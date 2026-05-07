@@ -35,6 +35,10 @@
                         {{ form.isbn(class="form-control", placeholder="Opcional") }}
                     </div>
                     <div class="col-md-2">
+                        <label class="form-label">Copias</label>
+                        {{ form.copies(class="form-control", min="1") }}
+                    </div>
+                    <div class="col-md-2">
                         {{ form.submit(class="btn btn-success w-100") }}
                     </div>
                 </div>
@@ -69,6 +73,7 @@
                                 <th>Autor</th>
                                 <th style="width: 120px;">Copias</th>
                                 <th>Géneros</th>
+                                <th style="width: 180px;">Acciones</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -87,10 +92,18 @@
                                 <td>
                                     <small class="text-muted">{{ b.genre_names or 'Sin género' }}</small>
                                 </td>
+                                <td>
+                                    <div class="d-flex gap-2">
+                                        <a href="{{ url_for('admin_edit_book', book_id=b.id) }}" class="btn btn-sm btn-outline-primary">Editar</a>
+                                        <form method="post" action="{{ url_for('admin_delete_book', book_id=b.id) }}" class="d-inline">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Eliminar libro?')">Eliminar</button>
+                                        </form>
+                                    </div>
+                                </td>
                             </tr>
                             {% else %}
                             <tr>
-                                <td colspan="5" class="text-center text-muted py-4">
+                                <td colspan="6" class="text-center text-muted py-4">
                                     No hay libros registrados.
                                 </td>
                             </tr>

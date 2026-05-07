@@ -2,7 +2,27 @@
 {% block title %}Catálogo{% endblock %}
 {% block content %}
 <div class="container mt-4">
-    <h2 class="mb-4 text-center">Catálogo de Libros</h2>
+    <section class="catalog-hero">
+        <div class="hero-copy">
+            <span class="eyebrow">Selección Curada</span>
+            <h1 class="headline-large">Catálogo de Libros con Presencia Visual</h1>
+            <p class="hero-subtitle">Explora lecturas seleccionadas en un formato editorial que prioriza contenido visual y composiciones inspiradas en revistas de estilo.</p>
+            <div class="hero-meta">
+                <span class="badge">{{ 'Mis Favoritos' if favorite_mode else 'Catálogo' }}</span>
+                <span class="badge">Historias nuevas</span>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-frame">
+                <div class="hero-card">
+                    <h3>Portadas que Llaman</h3>
+                    <p>Un entorno visual complementa el contenido, con tipografía contrastante y bloques decorativos que capturan la atención.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="decorative-quote">"Cada libro merece una portada que deje huella desde el primer vistazo."</div>
 
     <!-- BUSCADOR + FILTROS -->
     <form method="post" class="row g-3 mb-4">
@@ -11,7 +31,7 @@
                    value="{{ search }}">
         </div>
         <div class="col-md-4">
-            <select name="genres" class="form-select" multiple size="1">
+            <select name="genres" class="form-select" multiple size="5">
                 <option value="">Todos los géneros</option>
                 {% for g in genres %}
                 <option value="{{ g.id }}" {% if g.id|string in selected_genres %}selected{% endif %}>
@@ -57,13 +77,17 @@
                         </span>
                     </td>
                     <td>
-                        {% if b.available > 0 %}
-                        <a href="{{ url_for('reserve_book', book_id=b.id) }}" class="btn btn-success btn-sm">
-                            Reservar
-                        </a>
-                        {% else %}
-                        <button class="btn btn-secondary btn-sm" disabled>No disponible</button>
-                        {% endif %}
+                        <div class="d-flex gap-2 flex-wrap">
+                            <a href="{{ url_for('book_detail', book_id=b.id) }}" class="btn btn-outline-primary btn-sm">Detalle</a>
+                            {% if b.available > 0 %}
+                                <a href="{{ url_for('reserve_book', book_id=b.id) }}" class="btn btn-success btn-sm">Reservar</a>
+                            {% else %}
+                                <button class="btn btn-secondary btn-sm" disabled>No disponible</button>
+                            {% endif %}
+                            <a href="{{ url_for('toggle_favorite', book_id=b.id) }}" class="btn btn-outline-warning btn-sm">
+                                {{ 'Quitar' if b.id in favorite_ids else 'Favorito' }}
+                            </a>
+                        </div>
                     </td>
                 </tr>
                 {% else %}

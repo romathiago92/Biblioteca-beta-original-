@@ -28,6 +28,9 @@
                     {% endif %}
                     <a class="nav-link" href="{{ url_for('catalog') }}">Catálogo</a>
                     <a class="nav-link" href="{{ url_for('catalog', favorites='true') }}">Favoritos</a>
+                    <a class="nav-link" href="{{ url_for('recommended') }}">Recomendados</a>
+                    <a class="nav-link" href="{{ url_for('my_reservations') }}">Mis Reservas</a>
+                    <a class="nav-link" href="{{ url_for('profile') }}">Perfil</a>
                     <a class="nav-link" href="{{ url_for('logout') }}">Salir</a>
                 </div>
             {% endif %}

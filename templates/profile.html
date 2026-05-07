@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Mi Perfil{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h3>Perfil</h3>
+                    <p><strong>Usuario:</strong> {{ user.username }}</p>
+                    <p><strong>Email:</strong> {{ user.email }}</p>
+                    <p><strong>Rol:</strong> {{ user.role }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h3>Estado</h3>
+                    <div class="row text-center">
+                        <div class="col-md-4 mb-3">
+                            <div class="p-3 bg-light rounded">
+                                <h4>{{ stats.active }}</h4>
+                                <p class="mb-0">Reservas activas</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="p-3 bg-light rounded">
+                                <h4>{{ stats.returned }}</h4>
+                                <p class="mb-0">Devoluciones</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="p-3 bg-light rounded">
+                                <h4>{{ stats.favorites }}</h4>
+                                <p class="mb-0">Favoritos</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="{{ url_for('my_reservations') }}" class="btn btn-primary">Ver mis reservas</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

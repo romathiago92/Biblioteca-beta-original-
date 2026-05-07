@@ -7,15 +7,19 @@
             <div class="col-md-6 col-lg-5">
                 <div class="card shadow-sm">
                     <div class="card-body p-4">
-                        <h2 class="text-center mb-4">Iniciar Sesión</h2>
-                        
+                        <div class="page-intro text-center mb-4">
+                            <span class="eyebrow">Acceso Privilegiado</span>
+                            <h1>Inicia Sesión en Biblioteca</h1>
+                            <p class="hero-subtitle">Entra en un espacio editorial donde cada lectura se presenta con estilo y contenido visual llamativo.</p>
+                        </div>
+
                         <!-- Mensajes flash -->
                         {% with messages = get_flashed_messages(with_categories=true) %}
                             {% if messages %}
                                 {% for category, message in messages %}
                                     <div class="alert alert-{{ 'danger' if category == 'error' else 'success' if category == 'success' else 'info' }} alert-dismissible fade show" role="alert">
                                         {{ message }}
-                                        <button type="button" class="close" data-dismiss="alert">&times;</button>
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
                                     </div>
                                 {% endfor %}
                             {% endif %}
